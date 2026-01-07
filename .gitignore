@@ -1,0 +1,16 @@
+# Node.js
+node_modules/
+
+# Frontend specific
+frontend/node_modules/
+
+# Build output (เผื่อใช้)
+frontend/dist/
+frontend/build/
+
+# Env files
+.env
+.env.*
+
+# OS
+.DS_Store

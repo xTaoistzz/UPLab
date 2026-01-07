@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Container Architecture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ Multi-Container Architecture</h1>
+            <p>Frontend, Backend API, Admin - ทุกอย่างเป็น Container แยกกัน</p>
+        </header>
+
+        <div class="architecture">
+            <h2>📐 Architecture Flow</h2>
+            <div class="flow">
+                <div class="box client">
+                    <strong>👤 Browser</strong>
+                    <small>:8080</small>
+                </div>
+                <div class="arrow">→</div>
+                <div class="box nginx">
+                    <strong>🔀 Nginx</strong>
+                    <small>Reverse Proxy Only</small>
+                </div>
+                <div class="arrow">→</div>
+                <div class="services">
+                    <div class="box frontend">
+                        <strong>🎨 Frontend</strong>
+                        <small>Node.js :3001</small>
+                    </div>
+                    <div class="box backend">
+                        <strong>⚙️ API Backend</strong>
+                        <small>Node.js :3000</small>
+                    </div>
+                    <div class="box admin">
+                        <strong>🔧 Admin</strong>
+                        <small>Python :5000</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>🎯 สิ่งที่ต่างจากเดิม</h3>
+            <ul>
+                <li>✅ Frontend เป็น Container แยก (Node.js + Express)</li>
+                <li>✅ Nginx ทำหน้าที่ Reverse Proxy เท่านั้น</li>
+                <li>✅ ทุก Service เป็น Container ที่แยกออกจากกันทั้งหมด</li>
+                <li>✅ Nginx forward ทุก request ไปยัง Container ที่เหมาะสม</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🎨 Frontend Container</h2>
+            <p>คุณกำลังดูหน้านี้จาก <strong>Frontend Container</strong> ผ่าน Nginx Reverse Proxy</p>
+            <button onclick="testFrontendHealth()" class="btn">🏥 Test Frontend Health</button>
+            <div id="frontend-response" class="response"></div>
+            <div class="route-info">
+                <strong>Path:</strong> <code>http://localhost:8080/</code><br>
+                <strong>Nginx forwards to:</strong> <code>frontend:3001</code>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⚙️ API Backend Container</h2>
+            <p>ทดสอบเรียก API ผ่าน Nginx → API Backend</p>
+            <button onclick="testAPI()" class="btn">🚀 Test API</button>
+            <button onclick="getProducts()" class="btn">📦 Get Products</button>
+            <button onclick="getUsers()" class="btn">👥 Get Users</button>
+            <div id="api-response" class="response"></div>
+            <div class="route-info">
+                <strong>Path:</strong> <code>http://localhost:8080/api/*</code><br>
+                <strong>Nginx forwards to:</strong> <code>backend-api:3000</code>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Admin Backend Container</h2>
+            <p>ทดสอบเรียก Admin API ผ่าน Nginx → Admin Backend</p>
+            <button onclick="testAdmin()" class="btn secondary">🔧 Test Admin</button>
+            <button onclick="getStats()" class="btn secondary">📊 Get Stats</button>
+            <div id="admin-response" class="response"></div>
+            <div class="route-info">
+                <strong>Path:</strong> <code>http://localhost:8080/admin/*</code><br>
+                <strong>Nginx forwards to:</strong> <code>backend-admin:5000</code>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔍 การทำงานของ Nginx</h2>
+            <div class="nginx-config">
+                <h3>1. Request ไปที่ / (หน้าแรก)</h3>
+                <pre>Browser → Nginx :8080 → Frontend Container :3001</pre>
+                
+                <h3>2. Request ไปที่ /api/*</h3>
+                <pre>Browser → Nginx :8080 → API Backend :3000</pre>
+                
+                <h3>3. Request ไปที่ /admin/*</h3>
+                <pre>Browser → Nginx :8080 → Admin Backend :5000</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 ทดสอบแบบครบวงจร</h2>
+            <button onclick="testAllServices()" class="btn success">🔄 Test All Services</button>
+            <div id="all-response" class="response"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
